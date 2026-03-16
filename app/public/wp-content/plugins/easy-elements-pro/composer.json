@@ -1,0 +1,32 @@
+{
+    "name": "easyel/easy-elements-pro",
+    "description": "Easy Elements Pro WordPress Plugin",
+    "type": "wordpress-plugin",
+    "autoload": {
+        "psr-4": {
+            "EasyElements_Elementor\\Pro\\": "includes/",
+            "EasyElements_Elementor\\Pro\\Widgets\\": "widgets/"
+        },
+        "files": [
+            "includes/functions.php"
+        ]
+    },
+    "authors": [
+        {
+            "name": "Themewant",
+            "email": "support@themewant.com"
+        }
+    ],
+    "require": {
+        "ext-simplexml": "*",
+        "ext-json": "*",
+        "ext-dom": "*",
+        "ext-xmlreader": "*"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        }
+    }
+}

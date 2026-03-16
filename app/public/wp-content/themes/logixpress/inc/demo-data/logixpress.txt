@@ -1,0 +1,51 @@
+a:4:{s:8:"template";s:10:"logixpress";s:4:"mods";a:15:{i:0;b:0;s:18:"nav_menu_locations";a:0:{}s:18:"custom_css_post_id";i:549;s:11:"custom_logo";i:54;s:11:"sticky_logo";s:0:"";s:11:"blog_layout";s:6:"2right";s:9:"blog_grid";s:2:"12";s:13:"single_layout";s:6:"2right";s:20:"logixpress_backtotop";b:1;s:10:"custom_css";s:640:".eelhover-image{
+  overflow: hidden;
+border-radius: 20px 20px 20px 20px;
+}
+.eelhover-image.elementor-widget-image img {
+  -o-transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  -ms-transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  -moz-transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.eelhover-image:hover img{
+  transform: scale(1.1);
+}
+header.eel-sticky-header .header--2 .eel-icon-menu{
+border-bottom: solid 2px #121212 !important;
+}
+
+header.eel-sticky-header .header--2 div.eel-nav-menu-icon svg{
+fill:#121212 !important;
+}";s:20:"logixpress_preloader";b:1;s:26:"logixpress_preloader_color";s:7:"#ffffff";s:30:"logixpress_preloader_dot_color";s:7:"#f85c00";s:26:"logixpress_backtotop_color";s:7:"#f85c00";s:31:"logixpress_backtotop_icon_color";s:7:"#ffffff";}s:7:"options";a:2:{s:9:"site_icon";s:2:"56";s:23:"nav_menus_created_posts";a:0:{}}s:6:"wp_css";s:588:".bg-blur {
+    background: rgba(0, 0, 0, .15);
+    -webkit-backdrop-filter: blur(10px);
+    -o-backdrop-filter: blur(10px);
+    -moz-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.designation-center .ee--tstml-inner-wrap.skin4 .eel-author-wrap{
+	align-items: start;
+}
+.hover-style{
+	overflow: hidden;
+}
+.hover-effect{
+	opacity: 0;
+	visibility: hidden;
+	transition: all 0.3s ease;
+}
+.hover-style:hover .hover-effect{
+	opacity: 1;
+	visibility: visible;
+}
+
+.img-zoom{
+	transition: all 0.3s ease;
+	overflow: hidden;
+}
+.hover-style:hover .img-zoom{
+	transform: scale(1.1);
+}";}

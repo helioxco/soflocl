@@ -1,0 +1,12 @@
+.easyel-mouse-hover-preview-wrapper,
+.easyel-mouse-move-parallax-wrapper,
+.easyel-scrolltrigger-wrapper {
+    position: absolute !important;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}

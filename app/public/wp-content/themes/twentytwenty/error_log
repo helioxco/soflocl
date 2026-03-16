@@ -1,0 +1,12 @@
+[05-Jan-2026 21:42:36 America/Boise] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home1/sofloclc/public_html/wp-content/themes/twentytwenty/index.php:17
+Stack trace:
+#0 {main}
+  thrown in /home1/sofloclc/public_html/wp-content/themes/twentytwenty/index.php on line 17
+[11-Feb-2026 00:15:47 America/Boise] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home1/sofloclc/public_html/wp-content/themes/twentytwenty/index.php:17
+Stack trace:
+#0 {main}
+  thrown in /home1/sofloclc/public_html/wp-content/themes/twentytwenty/index.php on line 17
+[23-Feb-2026 11:44:25 America/Boise] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home1/sofloclc/public_html/wp-content/themes/twentytwenty/index.php:17
+Stack trace:
+#0 {main}
+  thrown in /home1/sofloclc/public_html/wp-content/themes/twentytwenty/index.php on line 17

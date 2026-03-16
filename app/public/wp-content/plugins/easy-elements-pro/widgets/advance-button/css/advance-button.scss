@@ -1,0 +1,355 @@
+:root {    
+    --e-global-color-primary: #EAA638;
+}
+.eel-advance-button {
+    padding: 14px 36px;
+    border: 1px solid #00000026;
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 8px;
+    text-align: center;
+    svg,
+    svg path,
+    i{
+        fill: currentColor;
+        color: currentColor;
+        height: 1em;
+    }
+    &.eel-default{
+        &::after{
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 100%;
+            background: var(--e-global-color-primary);
+            top: 0;
+            left: 0;
+            z-index: 0;
+            transition: 0.4s all cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        span{
+            position: relative;
+            z-index: 1;
+            align-items: center;
+        }
+        &:hover{
+            background: transparent;
+            &::after{
+                width: 100%;
+            }
+        }
+    }
+    &:hover{
+        background: var(--e-global-color-primary);
+        border-color: var(--e-global-color-primary);
+        color: #fff;
+        svg,
+        svg path,
+        i{
+            fill: currentColor;
+            color: currentColor;
+        }
+    }
+}
+
+
+// Skin 2
+/* ---- Button Effect 2 - Switch Text (Smooth) ---- */
+@for $i from 1 through 50 {
+    .eel-btn--effect-tw span:nth-child(#{$i}) { 
+        transition-delay: ($i * 0.01s);
+        transition-property: opacity, transform;
+        transition-duration: 0.25s;
+        transition-timing-function: cubic-bezier(0.85, 0, 0.2, 1);
+    }
+}
+
+.eel-btn--effect-tw {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex !important;
+    align-items: center;
+    transition: all 0.5s;
+    &:before,
+    span {
+        transition: all 0.4s cubic-bezier(0.60, 0, 0.2, 1);
+        backface-visibility: hidden;
+        will-change: transform, opacity;
+    }
+    &:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: attr(data-text);
+        // transform: translate3d(0, 10px, 0);
+        opacity: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4px;
+    }
+    span {
+        display: inline-block;
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+    }
+    &:hover {
+        &:before {
+            opacity: 0;
+            transform: translate3d(0, 40px, 0);
+        }
+        span {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+}
+// Skin 3 
+.eel-advance-button-defualt3{
+    height: 60px;
+    width: 200px;
+    display: inline-block;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+    border: none;
+    .eel-btn-main {
+        position: absolute;
+        transition: all 0.5s ease;
+        top: 0;
+    }
+    .eel-btn-main div {
+        height: 60px;
+        width: 200px;
+        line-height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    &:hover{
+        border: var(--e-global-color-primary);
+        .eel-btn-main { 
+            top: -60px; 
+            transition: all 0.3s ease; 
+        }
+    }
+    .eel-btn-one { 
+        background-color: var(--e-global-color-primary); 
+    }
+    .eel-btn-two { 
+        background-color: green; 
+    }
+}
+// Skin 4 
+.eel-btn-letter-effect-tw{
+    background: var(--e-global-color-primary);
+    color: var(--e-global-color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 20px;
+    border-radius: 30px;
+    border: none;
+    line-height: normal;
+    transition: all .3s ease;
+    span{
+        display: block;
+        position: relative;
+        transition: all .3s ease-in-out;
+    }
+    &::before{
+        content: attr(data-text);
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: translate(0, -100%);
+        transition: all 0.3s ease-in-out;
+        display: inline-flex;
+        // align-items: center;
+        justify-content: center;
+    }
+    &:hover{
+        color: var(--e-global-color-accent);
+        background: var(--e-global-color-secondary);
+        span{
+            transform: translate(0, 40px); 
+            opacity: 0;
+        }
+        &::before{
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    }
+}
+// Skin 5
+.eel-advance-combine-icon-btn{
+    .eel-advance-combine-btn-wrap{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .eel-combine-icon-btn-text{
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 30px;
+        border-radius: 100px;
+        background: var(--e-global-color-primary);
+        color: #fff;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        span{
+            display: block;
+            transition: all 0.4s ease;
+        }
+        .eel-combine-btn-normal-text {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .eel-combine-btn-hover-text{
+            position: absolute;
+            top: 50%;
+            transform: translateY(150%);
+            opacity: 0;
+        }
+    }
+    .eel-combine-icon-btn-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        color: #fff;
+        background: var(--e-global-color-primary);
+        border-radius: 50%;
+        overflow: hidden;
+        svg, 
+        i {
+            fill: currentColor;
+            color: currentColor;
+            height: 1em;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transition: all 0.3s;
+        }
+        .eel-combine-btn-normal-icon {
+            transform: translate(-50%, -50%);
+            opacity: 1;
+        }
+        .eel-combine-btn-hover-icon {
+            transform: translate(-150%, -50%);
+            opacity: 0;
+        }
+    }
+    &:hover{
+        .eel-combine-btn-normal-text{
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        .eel-combine-btn-hover-text{
+            transform: translateY(-50%);
+            opacity: 1;
+        }
+        .eel-combine-btn-normal-icon{
+            transform: translate(150%, -50%);
+            opacity: 0;
+        }
+        .eel-combine-btn-hover-icon {
+            transform: translate(-50%, -50%);
+            opacity: 1;
+        }
+    }
+}
+
+// sticky btn style
+.eel-advance-button-text {
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s ease-out;
+    gap: 10px;
+    align-items: center;
+}
+// Badge Button Style 
+.eel-advance-button-badge{
+     transition: all .3s ease;
+     > span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+     }
+    .eel-badge{
+        display: inline;
+        font-size: 10px;
+        color: #fff;
+        background: var(--e-global-color-primary);
+        padding: 3px 7px;
+        border-radius: 2px;
+        margin: 8px;
+        transition: all 0.3s ease; 
+        line-height: normal;
+    }
+}
+// Magnetic Button Style 
+.eel-advance-button-magnetic{
+    position: relative;
+    border: 1px solid var(--e-global-color-primary);
+    text-align: center;
+    .eel-advance-magnetic-btn{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center; 
+        .eel-magnetic-btn-text{
+            position: relative;
+        }
+    }
+    .eel-magnetic-btn-overly {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: 0;
+        pointer-events: none;
+        transform: scale(0);
+        transform-origin: 0 0;
+        will-change: transform;
+        &::before {
+            aspect-ratio: 1/1;
+            background-color: var(--e-global-color-primary);
+            border-radius: 50%;
+            content: "";
+            display: block;
+            left: 0;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            transform: translate(-50%, -50%);
+            width: 170%;
+        }
+    }
+    &:hover {
+        background: inherit;
+    }
+}
+
+
+// Icon 
+.eel-button-icon-before-advance,
+.eel-button-icon-after-advance{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease; 
+    z-index: 1;
+    i, svg{
+        transition: all 0.3s ease; 
+    }
+}

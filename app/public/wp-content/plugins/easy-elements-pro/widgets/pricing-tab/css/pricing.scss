@@ -1,0 +1,243 @@
+:root {
+    --e-global-color-primary: #FFD012;
+    --e-global-color-secondary: #0B3665;
+}
+
+.eel-pricing-tab-title{
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .eel-tab-button{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        .eel-tab-btn{
+            border-radius: 8px;
+            padding: 12px 18px;
+            transition: all 0.5s ease;
+            font-size: 20px;
+            font-weight: bold;
+            color: #09051B;
+            background: rgba(246, 244, 240, 0.368627451);
+            border: none;
+            height: max-content;
+            &:hover,
+            &.active{
+                color: #fff;
+                background: var(--e-global-color-primary);
+            }
+        }
+    }
+    .eel-tab-pricing-switcher {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        .eel-switcher-text{
+            font-weight: 500;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 65px;
+            height: 34px;
+            input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #EAF0FF;
+            border: 1px solid #CEDEFF;
+            transition: 0.4s;
+            border-radius: 30px;
+            &:before {
+                position: absolute;
+                content: "";
+                height: 24px;
+                width: 24px;
+                left: 5px;
+                bottom: 5px;
+                background-color: #001233;
+                transition: .3s;
+                border-radius: 50%;
+            }
+        }
+        input:checked + .slider:before {
+            background-color: var(--e-global-color-primary);
+            transform: translateX(30px);
+        }
+    } 
+}
+.eel-tab-content{
+    display: none;
+    &.eel-open{
+        display: block;
+    }
+}
+.eel-pricing-tab-row{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+.eel-pricing-tab{
+    position: relative;
+    border: 1px solid #eeeeeeb8;
+    padding: 30px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px #00000005;
+    background: #fff;
+    transition: all .5s ease;
+    .eel-price-title {
+        margin-bottom: 15px;
+    }
+    .eel-price {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+    .eel-price .eel-period {
+        font-size: 14px;
+        margin-left: 5px;
+    }
+    .eel-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px 0;
+    }
+    .eel-features li {
+        padding: 10px 0;  
+        display: flex;
+        align-items: center;
+    }
+
+    .eel-features li+li {
+        border-top: 1px solid #eeeeeed9;
+    }
+    .eel-btn-part .eel-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 10px 26px;
+        background-color: var(--e-global-color-primary);
+        color: #fff;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        &.eel--full-btn{
+            display: block;
+        }
+    }
+    .eel-button svg{
+        width: 16px;
+        height: 16px;
+    }
+
+    .eel-old-price {
+        text-decoration: line-through;
+        margin-right: 8px;
+        font-size: 22px;
+        font-weight: 400;
+    }
+
+    .eel-sale-price {
+        color: var(--e-global-color-primary);
+        font-size: 36px;
+    }
+
+    .eel-features li svg.feature-icon,
+    .eel-features li .feature-icon i {
+        margin-right: 10px;
+        color: var(--e-global-color-primary);
+        font-size: 18px;
+        width: 22px;
+        height: 22px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .eel-features svg.feature-icon.icon-bg,
+    .eel-features svg.feature-icon.icon-border{
+        width: 36px;
+        height: 36px;
+    }
+
+    .eel-button-subtext {
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .eel-features .feature-icon {
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        line-height: 1;
+    }
+
+    .feature-icon.icon-bg {
+        background-color: #f1f1f1;
+        color: var(--e-global-color-secondary);
+        padding: 5px;
+        border-radius: 50%;
+    }
+
+    li.icon-bg svg{
+        width: 16px;
+        height: 16px;
+        margin-right: 10px;
+    }
+
+    .feature-icon.icon-border {
+        border: 1px solid #ccc;
+        padding: 5px;
+        border-radius: 50%;
+    }
+
+    /* Ribbon styles */
+    .eel-featured .eel-ribbon {
+        position: absolute;
+        top: 0;
+        padding: 3px 15px;
+        background: var(--e-global-color-primary);
+        color: #fff;
+        width: 100%;
+        left: 0;
+        border-radius: 16px 16px 0 0;
+        text-align: center;
+    }
+    .eel-featured.style2{
+        .eel-ribbon{
+            position: absolute;
+            background: var(--e-global-color-primary);
+            color: #fff;
+            top: 22px;
+            right: -60px;
+            z-index: 10;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+            width: 200px;
+            padding: 4px 0;
+            white-space: nowrap;
+            left: auto;
+            &.eel-left{
+                left: -60px;
+                -webkit-transform: rotate(-45deg);
+                -ms-transform: rotate(-45deg);
+                transform: rotate(-45deg);
+                right: auto;
+            }
+        }
+    }
+}

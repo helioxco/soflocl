@@ -1,0 +1,73 @@
+.rtl .customize-control-kirki-tab {
+  left: 0;
+  right: -24px;
+}
+
+.customize-control-kirki-tab {
+  position: relative;
+  left: -24px;
+  width: calc(100% + 48px);
+}
+
+.kirki-tab .kirki-tab-menu,
+.kirki-tab .kirki-tab-menu-item {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kirki-tab .kirki-tab-menu {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  position: relative;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.kirki-tab .kirki-tab-menu-item {
+  position: relative;
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+}
+
+.kirki-tab .kirki-tab-menu-item a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  padding-left: 15px;
+  padding-right: 15px;
+  height: 50px;
+  position: relative;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.kirki-tab .kirki-tab-menu-item a:focus {
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+
+.kirki-tab .kirki-tab-menu-item a:active, .kirki-tab .kirki-tab-menu-item a:focus {
+  color: #2271b1;
+}
+
+.kirki-tab .kirki-tab-menu-item.is-active a {
+  border-color: #2271b1;
+}
+
+.kirki-tab-item-hidden {
+  display: none !important;
+}
+/*# sourceMappingURL=control.css.map */

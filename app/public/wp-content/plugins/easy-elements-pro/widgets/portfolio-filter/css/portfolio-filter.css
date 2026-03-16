@@ -1,0 +1,309 @@
+@charset "UTF-8";
+.eel-prt-filter-tabs-wrapper {
+  margin-bottom: 40px;
+}
+
+.eel-prt-filter-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.eel-prt-filter-tabs .eel-prt-filter-tab-link {
+  list-style: none;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 600;
+  cursor: pointer;
+}
+.eel-prt-filter-tabs .eel-prt-filter-tab-link.active {
+  color: #629D23;
+}
+
+.eel-prt-filter-wrap-pro.pro-skin1 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  position: relative;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-item-pro {
+  position: relative;
+  overflow: hidden;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-item-pro:hover .eel-prt-filter-thumb img {
+  transform: scale(1.1);
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-thumb {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-thumb img {
+  display: block;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  height: 100%;
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-pro {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon {
+  background: transparent;
+  min-width: 50px;
+  min-height: 50px;
+  border-radius: 100px;
+  text-align: center;
+  font-size: 22px;
+  border: 1px solid #000;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon i {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon svg {
+  width: 30px;
+  height: 30px;
+  transition: all 0.3s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon:hover {
+  color: #ffffff;
+  background: #000000;
+  border-color: #000000;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon:hover i {
+  transform: rotate(45deg);
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon:hover svg {
+  fill: #ffffff;
+  transform: rotate(45deg);
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-title-icon:hover svg path {
+  fill: #ffffff;
+}
+.eel-prt-filter-wrap-pro.pro-skin1 .eel-prt-filter-category-pro {
+  display: inline-block;
+}
+
+.eel-prt-filter-wrap-pro.pro-skin2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  position: relative;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-item-pro {
+  border: 1px solid var(--e-global-color-primary);
+  background: 1px solid var(--e-global-color-secondary);
+  padding: 15px;
+  border-radius: 10px;
+  position: relative;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-item-pro:hover .eel-prt-filter-thumb img {
+  transform: scale(1);
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  height: 100%;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-thumb::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.51) 100%);
+  z-index: 1;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-thumb img {
+  display: block;
+  width: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  height: 100%;
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-content-pro {
+  position: absolute;
+  padding: 0 40px;
+  left: 0;
+  bottom: 40px;
+  z-index: 2;
+  width: 100%;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-pro {
+  position: relative;
+  transition: all 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-desc {
+  margin: 0;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-category-pro {
+  color: #ffffff;
+  display: inline-block;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon {
+  background: #000;
+  min-width: 50px;
+  min-height: 50px;
+  border-radius: 100px;
+  text-align: center;
+  font-size: 22px;
+  border: 1px solid #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon i {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon svg {
+  width: 30px;
+  height: 30px;
+  transition: all 0.3s ease;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon:hover {
+  color: #ffffff;
+  background: #000000;
+  border-color: #000000;
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon:hover i {
+  transform: rotate(45deg);
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon:hover svg {
+  fill: #ffffff;
+  transform: rotate(45deg);
+}
+.eel-prt-filter-wrap-pro.pro-skin2 .eel-prt-filter-title-icon:hover svg path {
+  fill: #ffffff;
+}
+
+/* ===============================
+   CONTAINER LOADING STATE
+================================ */
+.eel-prt-filter-item-pro {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease;
+}
+
+/* ===============================
+   LOADING OVERLAY + SPINNER
+================================ */
+.prt-filter-loading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9); /* subtle overlay */
+  z-index: 998;
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+.prt-filter-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px; /* center spinner */
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #3498db; /* primary color */
+  border-radius: 50%;
+  z-index: 1000;
+  animation: easyelSpin 1s linear infinite;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Spinner animation */
+@keyframes easyelSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* ===============================
+   OPTIONAL SHIMMER SWEEP
+================================ */
+.prt-filter-loading .eel-prt-filter-item-pro::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: easyelFilterSweep 1.4s ease-in-out infinite;
+  z-index: 999;
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+/* Sweep animation */
+@keyframes easyelFilterSweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+/* ===============================
+   SINGLE ITEM CONTENT ANIMATION
+================================ */
+/* Loading state: subtle blur + scale + opacity */
+.prt-filter-loading .eel-prt-filter-item-pro {
+  opacity: 0.9; /* slightly faded */
+  filter: blur(0); /* subtle blur */
+  transform: translateY(4px) scale(0.98); /* gentle move + scale */
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* Loaded state → restore full clarity */
+.prt-filter-loading:not(.eel-prt-filter-item-pro) {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}

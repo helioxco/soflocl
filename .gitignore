@@ -1,0 +1,44 @@
+# WordPress core files (reinstallable)
+app/public/wp-admin/
+app/public/wp-includes/
+app/public/index.php
+app/public/license.txt
+app/public/readme.html
+app/public/wp-activate.php
+app/public/wp-blog-header.php
+app/public/wp-comments-post.php
+app/public/wp-config-sample.php
+app/public/wp-cron.php
+app/public/wp-links-opml.php
+app/public/wp-load.php
+app/public/wp-login.php
+app/public/wp-mail.php
+app/public/wp-settings.php
+app/public/wp-signup.php
+app/public/wp-trackback.php
+app/public/xmlrpc.php
+app/public/local-xdebuginfo.php
+
+# Uploads (too large for git, backup separately)
+app/public/wp-content/uploads/
+
+# Backup and temp files
+app/public/wp-content/ai1wm-backups/
+app/public/wp-content/upgrade/
+app/public/wp-content/umbrella-upgrade-temp-backup/
+
+# Log files
+app/public/wp-content/wflogs/
+logs/
+
+# Cache
+app/public/wp-content/cache/
+app/public/wp-content/et-cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

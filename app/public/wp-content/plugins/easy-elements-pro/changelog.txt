@@ -1,0 +1,33 @@
+= 1.1.5 =
+
+* Fixed: Gallery filter issue
+* Fixed: Filter js issue
+* Fixed: Mega menu mobile icon option
+* Fixed: Testimonial slider fix
+
+= 1.1.4 = 
+* Fixed: Custom font remove issue fixing.
+* Fixed: Slider Issue fixing
+* Fixed: Mega Mneu widget Issue fixing
+
+
+= 1.1.3 = 
+* Fixed: Mega menu builder fixing
+* Fixed: Smooth scroll fixing
+* Improved: Slider demo update
+* Improved: Slider control update
+* Fixed: Table of content widget fixing
+
+= 1.1.2 =
+* Fixed: Visibility control issue fixes
+* Fixed: Table of content
+* Fixed: Mega Menu widget
+
+= 1.0.9 =
+* Fixed: Font uploader issues fix
+
+= 1.0.8 =
+* Added: Composer Autoloading system added
+* Improved: Namespace added and structure Improved
+* Fixed: Marquee Logo Bug fix
+* Fixed: Portfolio filter Bug fix

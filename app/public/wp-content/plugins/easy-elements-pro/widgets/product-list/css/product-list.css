@@ -1,0 +1,187 @@
+.easyel-woocommerce-product-grid ul.products li.product {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.easyel-single-shopping-card-one.deals-of-day {
+    background: #fff;
+    border: 1px solid #E2E2E2;
+    overflow: hidden;
+    position: relative;
+    padding: 15px;
+    height: 100%;
+}
+
+.easyel-single-shopping-card-one.deals-of-day .easyel-onsale-offer span {
+    display: block;
+    position: absolute;
+    padding: 5px 15px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    background-color: #ff2a13;
+    z-index: 10;
+    top: 0 !important;;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 20px;
+    margin: 0 !important;
+    min-height: 20px;
+
+}
+
+.easyel-woocommerce-product-list .easyel-single-shopping-card-one {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.easyel-woocommerce-product-list .woocommerce ul.products li.product {
+    width: 100%;
+    margin: 0;
+    margin-bottom: 20px;
+}
+
+.easyel-woocommerce-product-list .woocommerce ul.products li.product:last-child {
+    margin-bottom: 0 !important;
+}
+
+.easyel-woocommerce-product-list .easyel-list-left-bar {
+    position: relative;
+    flex: 0 0 300px;
+}
+
+.easyel-woocommerce-product-list .easyel-list-left-bar img {
+    margin: 0 !important;
+}
+
+.easyel-product-load-more-button-list {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.easyel-product-load-more-button-list  button
+ {
+    border-radius: 6px;
+    padding: 8px 27px;
+    background: #515151;
+    border-color: #515151;
+    color: #fff;
+    font-weight: 600;
+}
+
+.easyel-woocommerce-product-list .easyel-body-content .star-rating::before,
+.easyel-woocommerce-product-list .easyel-body-content .star-rating span::before {
+    color: #FF9A00;
+}
+
+
+/*ajax skleton effect*/
+
+.easyel-skeleton-item {
+    list-style: none;
+}
+
+.easyel-skel-img {
+    width: 100%;
+    height: 220px; 
+    background: #e5e5e5;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.easyel-skel-line {
+    height: 14px;
+    background: #e5e5e5;
+    border-radius: 6px;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.easyel-skel-line.short {
+    width: 60%;
+}
+
+.easyel-skel-img::after,
+.easyel-skel-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.5) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    animation: easyelSkeletonShine 1.3s infinite;
+}
+
+@keyframes easyelSkeletonShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.easyel-woocommerce-product-list .easyel-cart-counter-action a.button.add_to_cart_button.added {
+    display: none !important;
+}
+
+.easyel-single-shopping-card-one .easyel-cart-counter-action .easyel-add-tocart-btn,
+.easyel-single-shopping-card-one .easyel-cart-counter-action .added_to_cart  {
+    background: #515151;
+    color: #fff;
+    border: 1px solid #515151;
+    width: 100%;
+    max-width: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 8px 16px !important;
+    margin-top: 15px;
+}
+
+.easyel-single-shopping-card-one .easyel-onsale-offer span {
+    display: block;
+    position: absolute;
+    padding: 5px 15px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    background-color: #ff2a13;
+    z-index: 10;
+    top: 0 !important;;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 20px;
+    margin: 0 !important;
+    min-height: 20px;
+
+}
+
+.easyel-badge-position-left .easyel-single-shopping-card-one .easyel-onsale-offer span {
+    left: 0 !important;
+    right: auto !important;
+    border-radius: 6px 0 6px 0;
+   
+}
+
+.easyel-badge-position-right .easyel-single-shopping-card-one .easyel-onsale-offer span {
+    right: 0 !important;
+    left: auto !important;
+    border-radius: 0 6px 0 6px;
+}
+
+.easyel-woocommerce-product-list .woocommerce ul.products .easyel-single-shopping-card-one .easyel-onsale-offer span {
+    margin: 0;
+}
+
+.easyel-dir-rtl .easyel-single-shopping-card-one {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+}

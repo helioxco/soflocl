@@ -1,0 +1,417 @@
+/*Flip Box*/
+.eel-flip-box-inner {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    .eel-flip-box-wrap {
+        position: relative;
+        -webkit-transform: translateZ(0);
+        -webkit-perspective: 1000px;
+        perspective: 1000px;
+    }
+    .eel-front-part,
+    .eel-back-part {
+        top: 0;
+        right: 0;
+        left: 0;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        -ms-flex-align: center;
+        height: 360px;
+        background-color: transparent;
+        background-position: center;
+        background-clip: padding-box;
+        background-size: cover;
+        background-repeat: no-repeat;
+        text-align: center;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        -webkit-perspective: 1000px;
+        perspective: 1000px;
+        -webkit-transition: -webkit-transform .6s cubic-bezier(.2, .85, .4, 1.275);
+        transition: -webkit-transform .6s cubic-bezier(.2, .85, .4, 1.275);
+        transition: transform .6s cubic-bezier(.2, .85, .4, 1.275);
+        transition: transform .6s cubic-bezier(.2, .85, .4, 1.275),
+        -webkit-transform .6s cubic-bezier(.2, .85, .4, 1.275);
+    }
+
+    .eel-front-part {
+        position: relative;
+        bottom: 0;
+        z-index: 10;
+        padding: 30px;
+        border-radius: 5px;
+        background-color: #F6F4F0;
+    }
+
+    .eel-back-part {
+        position: absolute;
+        z-index: -1;
+        padding: 30px;
+        border-radius: 5px;
+        background-color: #5933FF;
+    }
+    .eel-back-content-part *{
+        color: #fff;
+    }
+    .eel-front-title,
+    .eel-back-title{
+        line-height: 1;
+        font-size: 22px;
+        margin: 0;
+        padding: 0;
+        font-weight: 700;
+    }
+    .eel-front-icon,
+    .eel-back-icon {
+        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        svg {
+            width: 3em;
+            height: 3em;
+        }
+    }
+    .eel-back-icon {
+        path,
+        svg {
+            fill: #fff;
+        }
+    }
+
+    .eel-front-img{
+        display: block;
+        line-height: 0;
+        margin-bottom: 20px;
+        img{
+            height: 60px;
+            width: auto;
+        }
+    }
+    
+    .eel-front-desc,
+    .eel-back-desc {
+        padding: 15px 0 30px;
+    }
+    .eel-front-desc{
+        padding-bottom: 0;
+    }
+    .eel-front-content-part *{
+        color: #121212;
+    }
+    .eel-back-btn-part a.eel-back-btn{
+        color: #121212;
+        background: #fff;
+        display: inline-block;
+        padding: 10px 30px;
+        line-height: 1.3;
+        border-radius: 4px;
+    }
+
+    .eel-front-content-part,
+    .eel-back-content-part {
+        position: relative;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -webkit-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        width: 100%;
+        transition: all .9s ease 0s;
+    }
+
+    &.eel-flip-right:not(.eel-slide):not(.eel-push) {
+        .eel-front-part {
+            -webkit-transform: rotateY(0);
+            transform: rotateY(0);
+        }
+        .eel-back-part {
+            -webkit-transform: rotateY(-180deg);
+            transform: rotateY(-180deg);
+        }
+        &:hover {
+            .eel-back-part {
+                -webkit-transform: rotateY(0);
+                transform: rotateY(0);
+            }
+            .eel-front-part {
+                -webkit-transform: rotateY(180deg);
+                transform: rotateY(180deg);
+            }
+        }
+    }
+
+    &.eel-flip-left:not(.eel-slide):not(.eel-push) {
+        .eel-front-part {
+            -webkit-transform: rotateY(0);
+            transform: rotateY(0);
+        }
+        .eel-back-part {
+            -webkit-transform: rotateY(180deg);
+            transform: rotateY(180deg);
+        }
+        &:hover {
+            .eel-front-part {
+                -webkit-transform: rotateY(-180deg);
+                transform: rotateY(-180deg);
+            }
+
+            .eel-back-part {
+                -webkit-transform: rotateY(0);
+                transform: rotateY(0);
+            }
+
+        }
+    }
+
+    &.eel-flip-up:not(.eel-slide):not(.eel-push) {
+        .eel-front-part {
+            -webkit-transform: rotateX(0);
+            transform: rotateX(0);
+        }
+
+        .eel-back-part {
+            -webkit-transform: rotateX(-180deg);
+            transform: rotateX(-180deg);
+        }
+        &:hover {
+            .eel-front-part {
+                -webkit-transform: rotateX(180deg);
+                transform: rotateX(180deg);
+            }
+
+            .eel-back-part {
+                -webkit-transform: rotateX(0);
+                transform: rotateX(0);
+            }
+        }
+    }
+
+    &.eel-flip-down:not(.eel-slide):not(.eel-push) {
+        .eel-front-part {
+            -webkit-transform: rotateX(0);
+            transform: rotateX(0);
+        }
+        .eel-back-part {
+            -webkit-transform: rotateX(180deg);
+            transform: rotateX(180deg);
+        }
+
+        &:hover {
+            .eel-front-part {
+                -webkit-transform: rotateX(-180deg);
+                transform: rotateX(-180deg);
+            }
+
+            .eel-back-part {
+                -webkit-transform: rotateX(0);
+                transform: rotateX(0);
+            }
+        }
+    }
+    &.eel-slide.eel-flip-left{
+        overflow: hidden;
+        .eel-back-part {  
+            transform: translateX(100%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+           .eel-back-part {  
+                transform: translateX(0); 
+                opacity: 1;    
+            }
+        }
+    }
+    &.eel-slide.eel-flip-right{
+        overflow: hidden;
+        .eel-back-part {  
+            transform: translateX(-110%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+           .eel-back-part {  
+                transform: translateX(0); 
+                opacity: 1;    
+            }
+        }
+    }
+    &.eel-slide.eel-flip-up{
+        overflow: hidden;
+        .eel-back-part {  
+            transform: translateY(110%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+           .eel-back-part {  
+                transform: translateY(0); 
+                opacity: 1;    
+            }
+        }
+    }
+    &.eel-slide.eel-flip-down{
+        overflow: hidden;
+        .eel-back-part {  
+            transform: translateY(-110%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+           .eel-back-part {  
+                transform: translateY(0); 
+                opacity: 1;    
+            }
+        }
+    }
+    &.eel-push.eel-flip-left{
+        overflow: hidden;
+        .eel-front-part {  
+            transition: all .5s ease;
+        }
+        .eel-back-part {  
+            transform: translateX(101%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+            .eel-front-part {  
+                transform: translateX(-100%); 
+                z-index: 10 !important;   
+            }
+           .eel-back-part {  
+                transform: translateX(0); 
+                opacity: 1;    
+            }
+        }
+    }
+    &.eel-push.eel-flip-right{
+        overflow: hidden;
+        .eel-front-part {  
+            transition: all .5s ease;
+        }
+        .eel-back-part {  
+            transform: translateX(-100%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+            .eel-front-part {  
+                transform: translateX(100%); 
+                z-index: 10 !important;   
+            }
+           .eel-back-part {  
+                transform: translateX(0); 
+                opacity: 1;    
+            }
+        }
+    }
+
+    &.eel-push.eel-flip-up{
+        overflow: hidden;
+        .eel-front-part {  
+            transition: all .5s ease;
+        }
+        .eel-back-part {  
+            transform: translateY(100%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+            .eel-front-part {  
+                transform: translateY(-110%); 
+                z-index: 10 !important;   
+            }
+           .eel-back-part {  
+                transform: translateX(0); 
+                opacity: 1;    
+            }
+        }
+    }
+
+    &.eel-push.eel-flip-down{
+        overflow: hidden;
+        .eel-front-part {  
+            transition: all .5s ease;
+        }
+        .eel-back-part {  
+            transform: translateY(-100%);
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+            .eel-front-part {  
+                transform: translateY(100%); 
+                z-index: 10 !important;   
+            }
+           .eel-back-part {  
+                transform: translateX(0); 
+                opacity: 1;    
+            }
+        }
+    }
+
+    &.eel-zoom-in{
+        overflow: hidden;
+        .eel-back-part {  
+            transform: scale(40%);
+            transition: all .5s ease;  
+            z-index: 10 !important;  
+            opacity: 0; 
+        }
+        &:hover {
+           .eel-back-part {  
+                transform: scale(1);  
+                opacity: 1; 
+            }
+        }
+    }
+    &.eel-zoom-out{
+        overflow: hidden;
+        .eel-front-part {  
+            transition: all .5s ease;  
+            z-index: 10 !important;   
+        }
+        &:hover {
+           .eel-front-part {  
+                transform: scale(70%);   
+                opacity: 0;
+            }
+        }
+    }
+    &.eel-fade{
+        .eel-back-part {  
+            transition: all .5s ease;  
+            opacity: 0;
+            z-index: 10 !important;
+        }
+        &:hover {
+           .eel-back-part {  
+                opacity: 1;                
+            }
+        }
+    }
+    &:hover {
+        .eel-back-part {
+            z-index: 1;
+        }
+
+        .eel-front-part {
+            z-index: -1;
+        }
+    }
+}

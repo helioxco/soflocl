@@ -1,0 +1,163 @@
+.easy-license-input-key {
+    position: relative;
+    flex: 0 0 72%;
+    max-width: 72%;
+}
+
+.easy-license-input-key svg {
+    width: 22px;
+    height: 22px;
+    fill: #0082BF;
+    position: absolute;
+    left: 14px;
+    top: 13px;
+}
+
+.easy-license-input-key input {
+    background-color: #F9F9F9;
+    padding: 10px 15px 10px 48px;
+    border: 1px solid #E8E5E5;
+    border-radius: 3px;
+    height: 45px;
+    font-size: 16px;
+    color: #71777D;
+    width: 100%;
+    box-shadow: 0 0 0 transparent;
+}
+
+.easyel-license-wrapper { 
+    max-width:1100px;  
+    padding:0 20px; 
+    font-family:sans-serif; 
+}
+.easyel-license-wrapper h1 {
+    margin-bottom: 20px;
+}
+.easyel-license-box { 
+    background:#fff; 
+    padding:20px 0; 
+}
+
+.easyel-license-header { 
+    margin-bottom:25px;  
+}
+
+.easyel-license-title { 
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: block; 
+}
+.easyel-license-header p { 
+    font-size:16px; 
+    color:#666; margin:0; 
+}
+.easyel-license-input-wrapper { 
+    display:flex; 
+    gap:15px; 
+    flex-wrap:wrap; 
+    margin-top:20px; 
+}
+.easyel-license-input { 
+    flex:1 1 400px; 
+    padding:12px 20px; 
+    font-size:16px; 
+    border:1px solid #ccc; 
+    border-radius:8px; transition:
+    border-color 0.3s, 
+    box-shadow 0.3s; 
+}
+.easyel-license-input:focus { 
+    border-color:#0073aa; 
+    box-shadow:0 0 6px rgba(0,115,170,0.3); 
+    outline:none; 
+}
+.easyel-license-input-wrapper button { 
+    padding:12px 28px; 
+    font-size:16px; 
+    border-radius:8px;
+    border:none; 
+    cursor:pointer; 
+    transition:all 0.3s ease; 
+}
+.easyel-license-input-wrapper button.button-primary { 
+    background:#0073aa; 
+    color:#fff; 
+}
+.easyel-license-input-wrapper button.button-primary:hover { 
+    background:#005177; 
+}
+.easyel-license-input-wrapper button.button-secondary { 
+    background:#f1f1f1; 
+    color:#333; 
+    border:1px solid #ccc; 
+}
+.easyel-license-input-wrapper button.button-secondary:hover { 
+    background:#e0e0e0; 
+}
+
+.easyel-badge { 
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 10px;
+    line-height: 30px;
+}
+
+.easyel-badge.active { 
+    background:#d1f7d6; 
+    color:#2d7a2d; 
+}
+
+.easyel-badge.inactive { 
+    background:#f9d6d6; 
+    color:#a33; 
+}
+
+#easyel_license_message { 
+    font-weight:600; 
+    font-size:15px; 
+    margin-top:20px !important; 
+    color:#0073aa; 
+}
+
+.easyel-get-pro {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background-color: #0073aa; 
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 4px;
+    text-decoration: none;
+    outline: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.easyel-get-pro:hover {
+    background-color: #00a0d2;
+    color: #ffffff !important;
+    text-decoration: none;
+     outline: none;
+}
+
+.easyel-get-pro:focus {
+    outline: 2px solid #00a0d2;
+    outline-offset: 2px;
+}
+
+
+@media(max-width:600px) { 
+    .easyel-license-input-wrapper { 
+        flex-direction:column; 
+        gap:12px; 
+    } 
+    .easyel-license-input { 
+        width:100%; 
+    } 
+    .easyel-license-input-wrapper button { 
+        width:100%; 
+    } 
+}

@@ -1,0 +1,560 @@
+:root {    
+    --e-global-color-primary: #EAA638;
+    --e-global-color-secondary: #0B3665; 
+    --e-global-color-text: #7A8986;
+    --dark-rgb: 16, 16, 16;
+    --primary-color-rgb: 9, 65, 186;
+}
+
+// Main Slider Container
+.eel-all-slider {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    position: relative;    
+    &.swiper-initialized {
+        opacity: 1;
+    }
+}
+
+.elementor-widget-eel-process-slider .eel-all-slider {
+    overflow: visible;
+}
+
+// Hero Slide Styles
+.eel-hero-slide {
+    position: relative; 
+    .hero-slide-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        overflow: hidden;        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: block;
+        }
+    }    
+    .hero-slide-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        padding: 40px;
+        display: grid;
+        align-items: center;
+    }   
+
+    .hero-slide-button {
+        .hero-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--e-global-color-primary);
+            color: #101010;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;   
+            cursor: pointer;    
+            border-radius: 5px;
+            font-weight: 600;  
+            &:hover {
+                background-color: var(--e-global-color-secondary);
+                color: var(--e-global-color-primary);
+            }
+        }
+    }
+}
+
+.hero-slide-content .hero-slide-title{
+    font-size: 64px;
+    color: #fff;
+}
+
+.hero-slide-content .hero-slide-button{
+    margin-top: 36px;
+}
+
+.elementor-widget-eel-easy-slider .eel-pagination-number-yes.swiper-pagination{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    span{
+        font-size: 20px;
+        background: none;      
+        transition: all .3s ease;  
+        width: 30px;
+        text-align: left;
+        &.swiper-pagination-bullet-active{
+            position: relative;
+            width: 60px !important;
+            &::after{                
+                content: '';
+                position: absolute;
+                top: 16px;
+                left: 30px;
+                background: #000;
+                height: 1px;
+                width: 32px;
+            }
+        }
+        &:last-child{
+            text-align: right;            
+            &::after{
+                left: -7px;
+            }
+        }
+    }
+}
+
+// Slide Link Styles
+.slide-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;    
+    &:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+}
+
+// Navigation Styles
+.swiper-navigation { 
+    .swiper-next,
+    .swiper-prev {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        line-height: 35px;
+        border-radius: 2px;
+        border: none;
+        display: inline-grid;
+        place-content: center;
+        background-color: rgba(255, 255, 255, 0.9);
+        color: var(--e-global-color-secondary);
+        transition: all 0.3s ease;        
+        svg {
+            height: 1em;
+            width: 1em;
+        }
+    }
+    
+    .swiper-next {
+        left: auto;
+        right: 20px;
+    }
+    
+    .swiper-prev {
+        left: 20px;
+        right: auto;
+    }
+}
+
+
+// Default Swiper Navigation
+.swiper-button-next,
+.swiper-button-prev,
+.swiper-rtl .swiper-button-prev,
+.swiper-rtl .swiper-button-next {
+    height: 32px;
+    border-radius: 3px;
+    outline: none;
+    border: none;
+    width: 32px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--e-global-color-secondary);    
+    &:hover {
+        background-color: var(--e-global-color-primary);
+        color: #ffffff;
+    }    
+    &:after {
+        font-size: 14px;
+    }
+}
+
+.hero-slide-sub-title{
+    display: inline-block;
+}
+
+.easy_gradiant_border{
+    position: relative;
+    padding: 4px 18px;
+}
+.easy_gradiant_border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(
+      to right,
+      var(--grad-color-1, rgba(0, 0, 0, 0.15)) 15%,
+      var(--grad-color-2, rgba(0, 0, 0, 0.30)) 30%,
+      var(--grad-color-3, rgba(0, 0, 0, 0.50)) 50%,
+      var(--grad-color-2, rgba(0, 0, 0, 0.30)) 70%,
+      var(--grad-color-1, rgba(0, 0, 0, 0.15)) 85%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: var(--grad-border-radius, 40px);
+    opacity: .5;
+}
+
+// Animation Classes
+.swiper-slide {
+    transition: transform 0.3s ease;
+    .hero-slide-sub-title,
+    .hero-slide-title,
+    .hero-slide-description,
+    .hero-slide-button {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 0.6s;
+    }
+}
+
+.swiper-slide-active {
+    .hero-slide-sub-title{
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.9s;
+    }
+    .hero-slide-title {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 1s;       
+    }
+    
+    .hero-slide-description {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 1.5s;        
+    }
+    
+    .hero-slide-button {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 1.7s;
+        overflow: hidden;
+    }
+}
+
+// Skin 4 
+.eel-btn-letter-effect-tw{
+    background: var(--e-global-color-primary);
+    color: var(--e-global-color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 20px;
+    border-radius: 30px;
+    border: none;
+    line-height: normal;
+    transition: all .3s ease;
+    span{
+        display: block;
+        position: relative;
+        transition: all .3s ease-in-out;
+    }
+    &::before{
+        content: attr(data-text);
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: translate(0, -100%);
+        transition: all 0.3s ease-in-out;
+        display: inline-flex;
+        // align-items: center;
+        justify-content: center;
+    }
+    &:hover{
+        color: var(--e-global-color-accent);
+        background: var(--e-global-color-secondary);
+        span{
+            transform: translate(0, 40px); 
+            opacity: 0;
+        }
+        &::before{
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    }
+}
+
+.hero-slide-content.skin-3 .hero-btn,
+.hero-slide-content.skin-2 .hero-btn{
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+// Enhanced Fade Up From Bottom Animation
+@keyframes fadeInUpFromBottom {
+    0% {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    50% {
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Keyframe Animations for Fade Up From Bottom Effect
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Additional animation for slide transitions
+.swiper-slide-prev,
+.swiper-slide-next {
+    .hero-slide-title,
+    .hero-slide-description,
+    .hero-slide-button {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+}
+
+
+// Accessibility Improvements
+.swiper-button-next:focus,
+.swiper-button-prev:focus,
+.swiper-pagination-bullet:focus {
+    outline: none;
+    outline-offset: 0;
+}
+
+@media screen and (max-width: 767px) {
+    .hero-content-wrapper br{    
+        display: none !important;
+    }
+}
+// slider style two css
+.eel-hero-slide{
+    overflow: hidden;
+    .hero-slide-content{
+        &.skin-2, &.skin-3, &.skin-4{
+            position: relative;
+            height: auto !important;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            .hero-content-wrapper{
+                display: flex;
+            }
+        }
+    }
+}
+.hero_feature {
+    max-width: 1304px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    flex-wrap: wrap;
+    height: 7%;
+    width: 100%;
+    left: 50%;
+    transform: translate(-50%);
+    z-index: 3;
+    bottom: 0;
+    padding: 0 15px;
+    @media screen and (max-width: 880px){
+        display: none;
+    }
+}
+
+.swiper-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+    background: linear-gradient(0deg, rgba(var(--dark-rgb), 0.8) 0%,rgba(var(--dark-rgb), 0.8) 50%);
+}
+
+.swiper-gradient-edge-start{
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(var(--dark-rgb), 1) 0%, rgba(var(--dark-rgb), 0) 100%);
+}
+
+.swiper-gradient-edge-bottom {
+    z-index: 1;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(0deg, rgba(var(--primary-color-rgb), 1) 0%, rgba(var(--primary-color-rgb), 0) 100%);
+}
+
+.eel-all-slider .swiper-slide img.eel-kb-active-in {
+    transform: scale(1.1); 
+    transition-duration: 6000ms !important;
+}
+
+.eel-all-slider[data-kenburns-direction="out"] .swiper-slide img {
+    transform: scale(1.1);
+}
+.eel-all-slider .swiper-slide img.eel-kb-active-out {
+    transform: scale(1);
+    transition-duration: 6000ms !important;
+}
+
+
+// Flip In X Animation
+.eel---kenburns .swiper-slide-active .hero-slide-title {
+    animation-delay: 1s;
+    animation: flipInX 2s;
+}
+.eel---kenburns .swiper-slide-active .hero-slide-description {
+    animation-delay: 1.2s;
+    animation: flipInX 2s;
+}
+.eel---kenburns .swiper-slide-active .hero-slide-button {
+    animation-delay: 1.4s;
+    animation: flipInX 2s;
+}
+
+
+/* Flip In X */
+@-webkit-keyframes flipInX {
+    from {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in;
+        opacity: 0;
+    }
+
+    40% {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in;
+    }
+
+    60% {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+        opacity: 1;
+    }
+
+    80% {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+    }
+
+    to {
+        -webkit-transform: perspective(400px);
+        transform: perspective(400px);
+    }
+}
+
+@keyframes flipInX {
+    from {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in;
+        opacity: 0;
+    }
+
+    40% {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in;
+    }
+
+    60% {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+        opacity: 1;
+    }
+
+    80% {
+        -webkit-transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+        transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+    }
+
+    to {
+        -webkit-transform: perspective(400px);
+        transform: perspective(400px);
+    }
+}
+
+.eel---kenburns  .flipInX {
+    -webkit-backface-visibility: visible !important;
+    backface-visibility: visible !important;
+    -webkit-animation-name: flipInX;
+    animation-name: flipInX;
+}
+
+/* Ken Burns text animation - Super Smooth & Slow */
+.eel---kenburns .hero-slide-sub-title,
+.eel---kenburns .hero-slide-title,
+.eel---kenburns .hero-slide-description,
+.eel---kenburns .hero-slide-button {
+    opacity: 0;
+    transform: translateX(250px);
+    transition: transform 5.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 4s ease;
+    will-change: transform, opacity;
+}
+
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-sub-title,
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-title,
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-description,
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-button {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-sub-title { transition-delay: 0.4s; }
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-title     { transition-delay: 0.7s; }
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-description { transition-delay: 1s; }
+.eel---kenburns .swiper-slide-active .eel-text-animated .hero-slide-button    { transition-delay: 1.3s; }
+
+.eel---kenburns .swiper-slide:not(.swiper-slide-active) .hero-slide-sub-title,
+.eel---kenburns .swiper-slide:not(.swiper-slide-active) .hero-slide-title,
+.eel---kenburns .swiper-slide:not(.swiper-slide-active) .hero-slide-description,
+.eel---kenburns .swiper-slide:not(.swiper-slide-active) .hero-slide-button {
+    opacity: 0 !important;
+    transform: translateX(-250px) !important;
+    transition: all 0.5s ease-in !important;
+}

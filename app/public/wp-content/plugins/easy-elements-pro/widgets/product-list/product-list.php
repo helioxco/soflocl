@@ -1,0 +1,1687 @@
+<?php
+namespace EasyElements_Elementor\Pro\Widgets;
+use Elementor\Controls_Manager;
+use Elementor\Widget_Base;
+use Elementor\Group_Control_Image_Size;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class Easyel_Product_List_Widget extends \Elementor\Widget_Base {
+
+	public function get_name() {
+		return 'eel-product-list';
+	}
+
+	public function get_title() {
+		return __( 'Product List', 'easy-elements-pro' );
+	}
+
+	public function get_icon() {
+		return 'easyicon easyelIcon-process-grid';
+	}
+
+	public function get_categories() {
+		return [ 'easyelements_category_pro' ];
+	}
+
+	/**
+     * Enqueue styles and scripts specific to this widget
+     */
+	public function get_keywords()
+    {
+        return [
+            'woo',
+            'woocommerce',
+            'woo product list',
+            'woocommerce product list',
+            'product gallery',
+            'woocommerce list',
+            'gallery',
+        ];
+    }
+
+	public function get_style_depends() {
+        return [
+            'eel-product-list',
+        ];
+    }
+
+	private function easyel_product_categories() {
+        $options = array();
+        $taxonomy = 'product_cat';
+
+        if (!empty($taxonomy)) {
+            // Get categories for post type.
+            $terms = get_terms(
+                    array(
+                        'taxonomy' => $taxonomy,
+                        'hide_empty' => false,
+                    )
+            );
+            if (!empty($terms)) {
+                foreach ($terms as $term) {
+                    if (isset($term)) {
+                        if (isset($term->slug) && isset($term->name)) {
+                            $options[$term->slug] = $term->name;
+                        }
+                    }
+                }
+            }
+        }
+
+        return $options;
+    }
+
+	private function easyel_all_products() {
+		$options = [];
+
+		$args = [
+			'post_type'      => 'product',
+			'posts_per_page' => -1,
+			'post_status'    => 'publish',
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		];
+
+		$products = get_posts($args);
+
+		if (!empty($products)) {
+			foreach ($products as $product) {
+				$options[$product->ID] = $product->post_title;
+			}
+		}
+
+		return $options;
+	}
+
+    protected function register_controls() {
+
+		if (!function_exists('WC')) {
+            return;
+        }
+		// content tab.
+		$this->register_content_general_section();
+		$this->register_product_badge_section();
+		$this->register_product_display_section();
+		$this->register_add_cart_text();
+		$this->easyel_general_style_tab();
+		$this->easyel_load_more_style();
+		$this->register_product_load_more_pagination();
+	
+		$this->easyel_title_style();
+		$this->easyel_desc_style();
+		$this->easyel_add_to_cart();
+		$this->easyel_badge_style();
+
+		$this->easyel_rating_style_tab();
+		$this->easyel_product_category();
+	}
+
+	/**
+	 * Register content general section.
+	 *
+	 * @access public
+	 * @since 4.8.3
+	 *
+	 * @param boolean $papro_activated  true|false.
+	 * @param array   $pro_skins   pro skins.
+	 */
+	public function register_content_general_section() {
+
+		$this->start_controls_section(
+			'general_section',
+			array(
+				'label' => __( 'General', 'easy-elements-pro' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
+		);
+
+		$this->add_control(
+			'template_style',
+			[
+				'label'       => esc_html__( 'Style', 'easy-elements-pro' ),
+				'type'           => Controls_Manager::SELECT,
+				'options'        => array(
+					'easyel-style-1'    => __( 'Style 1', 'easy-elements-pro' ),
+				),
+				'default'     => 'easyel-style-1',
+				'label_block' => true,             
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Image_Size::get_type(),
+			array(
+				'name'      => 'thumbnail_image',
+				'default'   => 'full',
+			)
+		);
+
+		$this->add_control(
+			'easyel_enable_image_link',
+			[
+				'label'        => esc_html__('Enable Image Link?', 'easy-elements'),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__('Yes', 'easy-elements'),
+				'label_off'    => esc_html__('No', 'easy-elements'),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'easyel_enable_title_link',
+			[
+				'label'        => esc_html__('Enable Title Link?', 'easy-elements'),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__('Yes', 'easy-elements'),
+				'label_off'    => esc_html__('No', 'easy-elements'),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'grid_title_tag',
+			[
+				'label'   => __( 'Title HTML Tag', 'easy-elements-pro' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'h4',
+				'options' => [
+					'h1' => 'H1',
+					'h2' => 'H2',
+					'h3' => 'H3',
+					'h4' => 'H4',
+					'h5' => 'H5',
+					'h6' => 'H6',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+            'easyel_product_grid_section', 
+            [
+            'label' => esc_html__('Query', 'easy-elements-pro'),
+        ]);
+
+		$this->add_control(
+            'product_grid_type', 
+			[
+				'label' => esc_html__('Product Type', 'easy-elements-pro'),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'recent_products',
+				'options' => [
+					'featured_products' => esc_html__('Featured Products', 'easy-elements-pro'),
+					'sale_products' => esc_html__('Sale Products', 'easy-elements-pro'),
+					'best_selling_products' => esc_html__('Best Selling Products', 'easy-elements-pro'),
+					'recent_products' => esc_html__('Recent Products', 'easy-elements-pro'),
+					'top_rated_products' => esc_html__('Top Rated Products', 'easy-elements-pro'),
+					'custom' => esc_html__('Custom Selection', 'easy-elements-pro'),
+				],
+				
+            ]
+        );
+
+        // Product categories.
+        $this->add_control(
+            'easyel_product_cat', [
+				'type' => \Elementor\Controls_Manager::SELECT2,
+				'label' => esc_html__('Include Categories', 'easy-elements-pro'),
+				'options' => $this->easyel_product_categories(),
+				'label_block' => true,
+            	'multiple' => true,
+				'condition' => ['product_grid_type!' => 'custom' ]
+            ]
+        );
+
+		$this->add_control(
+            'easyel_exclude_product', 
+        	[
+				'label'       => esc_html__('Exclude Products', 'easy-elements-pro'),
+				'type'        => 'select2',
+				'label_block' => true,
+				'multiple'    => true,
+				'options'     => $this->easyel_all_products(),
+				'condition'   => [
+					'product_grid_type!' => [ 'custom'],
+				],
+			]
+		);
+
+        $this->add_control(
+            'easyel_exclude_categories', 
+            [
+            'label'       => esc_html__('Exclude Categories', 'easy-elements-pro'),
+            'type'        => Controls_Manager::SELECT2,
+            'label_block' => true,
+            'multiple'    => true,
+           	'options' => $this->easyel_product_categories(),
+            'condition'   => [
+              'product_grid_type!' => [ 'custom'  ],
+            ],
+        ]);
+
+        $this->add_control(
+            'product_per_page', 
+			[
+				'label' => esc_html__('Products Per Page', 'easy-elements-pro'),
+				'type' => Controls_Manager::NUMBER,
+				'default' => esc_html__(6, 'easy-elements-pro')
+            ]
+        );
+
+        $this->add_control(
+            'product_order_by', 
+			[
+				'label' => esc_html__('Order By', 'easy-elements-pro'),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'date',
+				'options' => [
+					'date' => esc_html__('Date', 'easy-elements-pro'),
+					'ID' => esc_html__('ID', 'easy-elements-pro'),
+					'_price'     => __('Price', 'easy-elements-pro'),
+            		'_sku'       => __('SKU', 'easy-elements-pro'),
+					'author' => esc_html__('Author', 'easy-elements-pro'),
+					'title' => esc_html__('Title', 'easy-elements-pro'),
+					'modified' => esc_html__('Modified', 'easy-elements-pro'),
+					'rand' => esc_html__('Random', 'easy-elements-pro'),
+					'comment_count' => esc_html__('Comment count', 'easy-elements-pro'),
+					'menu_order' => esc_html__('Menu order', 'easy-elements-pro'),
+				],
+				'condition' => [
+					'product_grid_type!' => [ 'best_selling_products', 'top_rated_products' ],
+				]
+            ]
+        );
+
+        $this->add_control(
+            'product_order', [
+				'label' => esc_html__('Product Order', 'easy-elements-pro'),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'desc',
+				'options' => [
+					'desc' => esc_html__('Desc', 'easy-elements-pro'),
+					'asc' => esc_html__('Asc', 'easy-elements-pro')
+				]
+            ]
+        );
+
+		$this->add_control('offset_product', [
+            'label' => __('Offset', 'easy-elements-pro'),
+            'type' => Controls_Manager::NUMBER,
+            'default' => 0,
+            'condition' => [
+                'product_grid_type!' => 'custom',
+            ]
+        ]);
+
+		$this->add_control(
+			'easeyel_custom_select_product', 
+			[
+				'label'       => esc_html__('Select Products', 'easy-elements-pro'),
+				'type'        => Controls_Manager::SELECT2,
+				'label_block' => true,
+				'multiple'    => true,
+				'options'     => $this->easyel_all_products(),
+				'condition'   => [
+					'product_grid_type' => 'custom',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+	}
+
+	public function register_product_badge_section() {
+		$this->start_controls_section(
+            'easyel_product_out_off_stock_badge', 
+            [
+            'label' => esc_html__('Sale / Stock Badge', 'easy-elements-pro'),
+        ]);
+
+		$this->add_control(
+			'show_sale_badge',
+			[
+				'label'        => esc_html__( 'Show Sale Badge', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+		    'easyel_sale_text',
+		    [
+			    'label'       => esc_html__( 'Sale Text', 'easy-elements-pro' ),
+			    'type'        => Controls_Manager::TEXT,
+			    'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'condition' => ['show_sale_badge' => 'yes']
+		    ]
+	    );
+
+		$this->add_control(
+			'show_outof_stock_badge',
+			[
+				'label'        => esc_html__( 'Show Out of Stock', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+	    $this->add_control(
+		    'outof_stock_text',
+		    [
+			    'label'   => esc_html__( 'Stock Out Text', 'easy-elements-pro' ),
+			    'type'    => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Out of stock', 'easy-elements-pro' ),
+                'ai'      => [ 'active' => false ],
+				'condition' => ['show_outof_stock_badge' => 'yes']
+		    ]
+	    );
+
+		$this->end_controls_section();
+	}
+
+	public function register_product_display_section() {
+		$this->start_controls_section(
+            'easyel_product_display_option', 
+            [
+            'label' => esc_html__('Product Display Option', 'easy-elements-pro'),
+        ]);
+
+		$this->add_control(
+			'product_desc_on_off',
+			[
+				'label'        => esc_html__( 'Show Excerpt?', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'product_price_on_off',
+			[
+				'label'        => esc_html__( 'Product Price?', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'product_rating_on_off',
+			[
+				'label'        => esc_html__( 'Product Rating', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'product_category_on_off',
+			[
+				'label'        => esc_html__( 'Product Category', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+			]
+		);
+
+		$repeater = new \Elementor\Repeater();
+
+		$repeater->add_control(
+			'title',
+			[
+				'type' => \Elementor\Controls_Manager::HEADING,
+			]
+		);
+
+		$repeater->add_control(
+			'item_key',
+			[
+				'type' => \Elementor\Controls_Manager::HIDDEN,
+			]
+		);
+
+		$this->add_control(
+			'enable_custom_ordering',
+			[
+				'label'        => esc_html__( 'Custom Ordering', 'easy-elements-pro' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'No', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'before',
+			]
+		);
+
+		$default_value = [
+			[
+				'title'    => esc_html__( 'Ratings', 'easy-elements-pro' ),
+				'item_key' => 'ratings',
+			],
+			[
+				'title'    => esc_html__( 'Title', 'easy-elements-pro' ),
+				'item_key' => 'title',
+			],
+			[
+				'title'    => esc_html__( 'Price', 'easy-elements-pro' ),
+				'item_key' => 'price',
+			],
+			[
+				'title'    => esc_html__( 'Description', 'easy-elements-pro' ),
+				'item_key' => 'description',
+			],
+			[
+				'title'    => esc_html__( 'Category', 'easy-elements-pro' ),
+				'item_key' => 'category',
+			],
+		];
+
+		$this->add_control(
+			'easyel_custom_contents_ordering',
+			[
+				'label'       => esc_html__( 'Content Ordering', 'easy-elements-pro' ),
+				'type'        => \Elementor\Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'default'     => $default_value,
+				'title_field' => '{{{ title }}}',
+				'condition'   => [
+				 	'enable_custom_ordering' => 'yes',
+				]
+			]
+		);
+
+		$this->add_control(
+		    'easyel_excerpt_length',
+		    [
+			    'label'       => esc_html__( 'Excerpt Length', 'easy-elements-pro' ),
+			    'type'        => Controls_Manager::TEXT,
+			    'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'condition' => ['product_desc_on_off' => 'yes'],
+		    ]
+	    );
+
+		$this->end_controls_section();
+	}
+
+	public function register_product_load_more_pagination() {
+
+		// Load More Section
+		$this->start_controls_section(
+			'easyel_load_more_section',
+			[
+				'label' => __( 'Load More', 'easy-elements-pro' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'enable_load_more',
+			[
+				'label'        => esc_html__( 'Enable Load More', 'easy-elements-pro' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'easy-elements-pro' ),
+				'label_off'    => esc_html__( 'Hide', 'easy-elements-pro' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+			]
+		);
+
+		$this->add_control(
+			'show_load_more_text',
+			[
+				'label'       => esc_html__('Load More Text', 'easy-elements-pro'),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'label_block' => false,
+				'default'     => esc_html__('Load More', 'easy-elements-pro'),
+				'condition'   => [
+					'enable_load_more' => 'yes',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'loadmore_align',
+			[
+				'label' => esc_html__( 'Alignment', 'easy-elements-pro' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [
+						'title' => esc_html__( 'Start', 'easy-elements-pro' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'easy-elements-pro' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'flex-end' => [
+						'title' => esc_html__( 'End', 'easy-elements-pro' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'default' => 'center',
+				'toggle' => false,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button' => 'justify-content: {{VALUE}};',
+				],
+				'condition'   => [
+					'enable_load_more' => 'yes',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	public function register_add_cart_text() {
+
+		$this->start_controls_section(
+			'easyel_add_to_cart_section',
+			[
+				'label' => __( 'Add to Cart', 'easy-elements-pro' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_text_simple',
+			[
+				'label'       => esc_html__('Simple Product Text', 'easy-elements-pro'),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+				 'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'default'     => esc_html__('Add to Cart', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_text_variable',
+			[
+				'label'   => esc_html__('Variable Product Text', 'easy-elements-pro'),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+				 'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'default' => esc_html__('Select Options', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_text_grouped',
+			[
+				'label'   => esc_html__('Grouped Product Text', 'easy-elements-pro'),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+				 'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'default' => esc_html__('View Products', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_text_external',
+			[
+				'label'   => esc_html__('External Product Text', 'easy-elements-pro'),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+				 'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'default' => esc_html__('Buy Now', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_text_outofstock',
+			[
+				'label'   => esc_html__('Out of Stock Text', 'easy-elements-pro'),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+				 'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'default' => esc_html__('Out of Stock', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_text_readmore',
+			[
+				'label'   => esc_html__('Read More Text (Not Purchasable)', 'easy-elements-pro'),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+				 'separator' => 'before',
+                'ai' => [
+					'active' => false,
+				],
+				'default' => esc_html__('Read More', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_icon',
+			[
+				'label' => __('Add to Cart Icon', 'easy-elements-pro'),
+				'type'  => Controls_Manager::ICONS,
+			]
+		);
+
+
+		$this->end_controls_section();
+	}
+
+	public function easyel_general_style_tab() {
+		// Start General Section
+		$this->start_controls_section(
+			'deals_general_style',
+			[
+				'label' => __('General', 'easy-elements-pro'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'content_direction',
+			[
+				'label' => __( 'Content Direction', 'easyel' ),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'ltr' => [
+						'title' => __( 'Left', 'easyel' ),
+						'icon' => 'eicon-arrow-right',
+					],
+					'rtl' => [
+						'title' => __( 'Right', 'easyel' ),
+						'icon' => 'eicon-arrow-left',
+					],
+				],
+				'default' => 'ltr',
+				'prefix_class' => 'easyel-dir-',
+				'toggle' => false,
+			]
+		);
+
+		$this->add_control(
+			'column_gap',
+			[
+				'label' => esc_html__( 'Item Bottom Gap', 'textdomain' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-woocommerce-product-list .woocommerce ul.products li.product' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'content_gap',
+			[
+				'label' => esc_html__( 'Content Gap', 'textdomain' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-woocommerce-product-list .easyel-single-shopping-card-one' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'deals_bg_color',
+			[
+				'label' => __('Background Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'deals_border',
+				'label' => __('Border', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-single-shopping-card-one',
+			]
+		);
+
+		
+		$this->add_responsive_control(
+			'deals_border_radius',
+			[
+				'label' => __('Border Radius', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		
+		$this->add_responsive_control(
+			'deals_padding',
+			[
+				'label' => __('Padding', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+	}
+
+
+	public function easyel_title_style() {
+		// Start Section
+		$this->start_controls_section(
+			'title_style_section',
+			[
+				'label' => __('Title', 'easy-elements-pro'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'title_typography',
+				'label' => __('Typography', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content a .easyel-title',
+			]
+		);
+
+		$this->add_responsive_control(
+			'title_margin',
+			[
+				'label' => __('Margin', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content a .easyel-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'title_color',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content a .easyel-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'title_hover_color',
+			[
+				'label' => __('Text Color (Hover)', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content a .easyel-title:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+	}
+
+	public function easyel_desc_style() {
+		// Start Section
+		$this->start_controls_section(
+			'desc_style_section',
+			[
+				'label' => __('Description', 'easy-elements-pro'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'desc_typography',
+				'label' => __('Typography', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-product-desc',
+			]
+		);
+
+		$this->add_responsive_control(
+			'desc_margin',
+			[
+				'label' => __('Margin', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-desc' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'desc_color',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'desc_hover_color',
+			[
+				'label' => __('Text Color (Hover)', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-desc:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+	}
+
+	public function easyel_add_to_cart() {
+		// Start Section
+		$this->start_controls_section(
+			'add_to_cart_style_section',
+			[
+				'label' => __('Add To Cart', 'easy-elements-pro'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		// Tabs: Normal & Hover
+		$this->start_controls_tabs('add_to_cart_tabs');
+
+		// Normal Tab
+		$this->start_controls_tab(
+			'add_to_cart_normal_tab',
+			[
+				'label' => __('Normal', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_bg',
+			[
+				'label' => __('Background Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_color',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'add_to_cart_border',
+				'label' => __('Border', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn,
+							{{WRAPPER}} .easyel-cart-counter-action .added_to_cart',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'add_to_cart_typography',
+				'label' => __('Typography', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn,
+							{{WRAPPER}} .easyel-cart-counter-action .added_to_cart',
+			]
+		);
+
+		$this->add_responsive_control(
+			'add_to_cart_padding',
+			[
+				'label' => __('Padding', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'add_to_cart_icon_spacing',
+			[
+				'label' => __('Icon Spacing', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 50,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .arrow-icon' => 'margin-left: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_icon_color',
+			[
+				'label' => __('Icon Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .arrow-icon svg,
+					{{WRAPPER}} .easyel-cart-counter-action .arrow-icon i' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_tab(); 
+
+		$this->start_controls_tab(
+			'add_to_cart_hover_tab',
+			[
+				'label' => __('Hover', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_bg_hover',
+			[
+				'label' => __('Background Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn:hover,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_color_hover',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn:hover,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'add_to_cart_icon_color_hover',
+			[
+				'label' => __('Icon Color (Hover)', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn:hover .arrow-icon svg,
+					{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn:hover .arrow-icon i,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart:hover .arrow-icon svg,
+					{{WRAPPER}} .easyel-cart-counter-action .added_to_cart:hover .arrow-icon i' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'add_to_cart_border_hover',
+				'label' => __('Border', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-cart-counter-action .easyel-add-tocart-btn:hover,
+							{{WRAPPER}} .easyel-cart-counter-action .added_to_cart:hover',
+			]
+		);
+
+		$this->end_controls_tab(); 
+		$this->end_controls_tabs(); 
+
+		$this->add_responsive_control(
+			'add_to_cart_icon_size',
+			[
+				'label' => __('Icon Size', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => ['px'],
+				'range' => [
+					'px' => [
+						'min' => 10,
+						'max' => 50,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-cart-counter-action .arrow-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+
+		$this->end_controls_section();
+
+	}
+
+	public function easyel_load_more_style() {
+		// Start Section
+		$this->start_controls_section(
+			'load_more_style',
+			[
+				'label' => __('Load More', 'easy-elements-pro'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => ['enable_load_more' => 'yes']
+			]
+		);
+
+		// Start Tabs for Normal & Hover
+		$this->start_controls_tabs('load_more_tabs');
+
+		// -------------------- Normal Tab --------------------
+		$this->start_controls_tab(
+			'load_more_normal_tab',
+			[
+				'label' => __('Normal', 'easy-elements-pro'),
+			]
+		);
+
+		$this->add_control(
+			'loadmore_margin_top',
+			[
+				'label' => esc_html__( 'Margin Top', 'textdomain' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 1000,
+						'step' => 5,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list' => 'margin-top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		// Background Color
+		$this->add_control(
+			'load_more_bg_color',
+			[
+				'label' => __('Background Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list button' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		// Text Color
+		$this->add_control(
+			'load_more_text_color',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list button' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		// Typography
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name'     => 'load_more_typography',
+				'label'    => __('Typography', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-product-load-more-button-list button',
+			]
+		);
+
+		// Padding
+		$this->add_responsive_control(
+			'load_more_padding',
+			[
+				'label' => __('Padding', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		// Border Radius
+		$this->add_responsive_control(
+			'load_more_border_radius',
+			[
+				'label' => __('Border Radius', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'range' => ['px' => ['min' => 0, 'max' => 100]],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list button' => 'border-radius: {{SIZE}}px;',
+				],
+			]
+		);
+
+		// Border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'load_more_border',
+				'label'    => __('Border', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-product-load-more-button-list button',
+			]
+		);
+
+		$this->end_controls_tab(); // End Normal Tab
+
+		// -------------------- Hover Tab --------------------
+		$this->start_controls_tab(
+			'load_more_hover_tab',
+			[
+				'label' => __('Hover', 'easy-elements-pro'),
+			]
+		);
+
+		// Hover Background Color
+		$this->add_control(
+			'load_more_hover_bg_color',
+			[
+				'label' => __('Background Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list button:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		// Hover Text Color
+		$this->add_control(
+			'load_more_hover_text_color',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-load-more-button-list button:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		// Hover Border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'load_more_hover_border',
+				'label'    => __('Border', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-product-load-more-button-list button:hover',
+			]
+		);
+
+		$this->end_controls_tab(); 
+		$this->end_controls_tabs(); 
+
+		$this->end_controls_section(); 
+
+	}
+
+
+	public function easyel_badge_style() {
+		$this->start_controls_section(
+			'easyel_badge_style_section',
+			[
+				'label' => __( 'Badge', 'easy-elements-pro' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'badge_position',
+			[
+				'label'   => __( 'Badge Position', 'easy-elements-pro' ),
+				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'left' => [
+						'title' => __( 'Left', 'easy-elements-pro' ),
+						'icon'  => 'eicon-h-align-left',
+					],
+					'right' => [
+						'title' => __( 'Right', 'easy-elements-pro' ),
+						'icon'  => 'eicon-h-align-right',
+					],
+				],
+				'default' => 'left',
+				'toggle'  => true,
+				'prefix_class' => 'easyel-badge-position-',
+			]
+		);
+
+		$this->add_control(
+			'badge_text_color_easyel',
+			[
+				'label'     => __( 'Text Color', 'easy-elements-pro' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-onsale-offer span' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'badge_bg_color',
+			[
+				'label'     => __( 'Background Color', 'easy-elements-pro' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-onsale-offer span' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'badge_padding',
+			[
+				'label'      => __( 'Padding', 'easy-elements-pro' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-onsale-offer span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'badge_border_radius',
+			[
+				'label'      => __( 'Border Radius', 'easy-elements-pro' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-onsale-offer span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'badge_border',
+				'selector' => '{{WRAPPER}} .easyel-single-shopping-card-one .easyel-onsale-offer span',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'badge_shadow',
+				'selector' => '{{WRAPPER}} .easyel-single-shopping-card-one .easyel-onsale-offer span',
+			]
+		);
+
+		$this->end_controls_section();
+
+	}
+
+	public function easyel_rating_style_tab() {
+		
+		$this->start_controls_section(
+			'easyel_star_rating_section',
+			[
+				'label' => esc_html__('Star Rating', 'easy-elements'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => ['product_rating_on_off' => 'yes'],
+			]
+		);
+
+		$this->add_control(
+			'easyel_star_rating_color',
+			[
+				'label'     => esc_html__('Star Color', 'easy-elements-pro'),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content .star-rating::before' =>
+					'color: {{VALUE}};',
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content .star-rating span::before' =>
+					'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'easyel_star_rating_margin',
+			[
+				'label'      => esc_html__('Margin', 'easy-elements-pro'),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em'],
+				'selectors'  => [
+					'{{WRAPPER}} .easyel-single-shopping-card-one .easyel-body-content .star-rating' =>
+					'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	public function easyel_product_category() {
+		
+		$this->start_controls_section(
+			'easyel_category_style',
+			[
+				'label' => __('Product Category', 'easy-elements-pro'),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'category_color',
+			[
+				'label' => __('Text Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-category' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'category_hover_color',
+			[
+				'label' => __('Hover Color', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-category:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'category_typography',
+				'label' => __('Typography', 'easy-elements-pro'),
+				'selector' => '{{WRAPPER}} .easyel-product-category',
+			]
+		);
+
+		$this->add_responsive_control(
+			'category_margin',
+			[
+				'label' => __('Margin', 'easy-elements-pro'),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em'],
+				'selectors' => [
+					'{{WRAPPER}} .easyel-product-category' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	private function get_all_settings_map() {
+		$s = $this->get_settings_for_display();
+
+		return [
+			'product_grid_type'          => $s['product_grid_type'],
+			'product_per_page'           => $s['product_per_page'],
+			'product_order'              => $s['product_order'],
+			'product_order_by'           => $s['product_order_by'],
+			'easyel_product_cat'         => $s['easyel_product_cat'],
+			'template_style'             => $s['template_style'],
+			'easyel_exclude_product'     => $s['easyel_exclude_product'],
+			'easyel_exclude_categories'  => $s['easyel_exclude_categories'],
+			'easeyel_custom_select_product' => $s['easeyel_custom_select_product'],
+			'enable_load_more'           => $s['enable_load_more'],
+			'offset_product'             => $s['offset_product'],
+			'show_sale_badge'            => $s['show_sale_badge'],
+			'easyel_sale_text'           => $s['easyel_sale_text'],
+			'image_size'                 => $s['thumbnail_image_size'],
+			'position'                   => $s['badge_position'],
+			'out_of_stock_enable'        => $s['show_outof_stock_badge'],
+			'enable_image_link'          => $s['easyel_enable_image_link'],
+			'enable_title_link'          => $s['easyel_enable_title_link'],
+			'product_ordering_items'     => $s['easyel_custom_contents_ordering'],
+			'product_rating_on_off'      => $s['product_rating_on_off'],
+			'product_price_on_off'       => $s['product_price_on_off'],
+			'product_desc_on_off'        => $s['product_desc_on_off'],
+			'product_category_on_off'    => $s['product_category_on_off'],
+			'enable_custom_ordering'     => $s['enable_custom_ordering'],
+			'easyel_excerpt_length'      => $s['easyel_excerpt_length'],
+			'add_to_cart_icon'           => $s['add_to_cart_icon'],
+			'add_to_cart_text_simple'    => $s['add_to_cart_text_simple'],
+			'add_to_cart_text_variable'  => $s['add_to_cart_text_variable'],
+			'add_to_cart_text_grouped'   => $s['add_to_cart_text_grouped'],
+			'add_to_cart_text_external'  => $s['add_to_cart_text_external'],
+			'add_to_cart_text_readmore'  => $s['add_to_cart_text_readmore'],
+			'add_to_cart_text_outofstock'=> $s['add_to_cart_text_outofstock'],
+			'grid_title_tag'=> $s['grid_title_tag'],
+		];
+	}
+
+	private function prepare_ajax_settings( $settings ) {
+
+		$map = $this->get_all_settings_map();
+
+		$ajax_keys = [
+			'product_grid_type',
+			'product_per_page',
+			'product_order',
+			'product_order_by',
+			'easyel_product_cat',
+			'template_style',
+			'easyel_exclude_product',
+			'easyel_exclude_categories',
+			'easeyel_custom_select_product',
+			'enable_load_more',
+			'offset_product',
+			'show_sale_badge',
+			'easyel_sale_text',
+			'image_size',
+			'position',
+			'out_of_stock_enable',
+			'enable_image_link',
+			'enable_title_link',
+			'product_ordering_items',
+			'product_rating_on_off',
+			'product_price_on_off',
+			'product_desc_on_off',
+			'product_category_on_off',
+			'enable_custom_ordering',
+			'easyel_excerpt_length',
+			'add_to_cart_icon',
+			'add_to_cart_text_simple',
+			'add_to_cart_text_variable',
+			'add_to_cart_text_grouped',
+			'add_to_cart_text_external',
+			'add_to_cart_text_readmore',
+			'add_to_cart_text_outofstock',
+			'grid_title_tag',
+		];
+
+		return array_intersect_key( $map, array_flip($ajax_keys) );
+	}
+
+	private function get_common_product_settings() {
+
+		$map = $this->get_all_settings_map();
+
+		$common_keys = [
+			'show_sale_badge',
+			'easyel_sale_text',
+			'image_size',
+			'position',
+			'out_of_stock_enable',
+			'enable_image_link',
+			'enable_title_link',
+			'product_ordering_items',
+			'product_rating_on_off',
+			'product_price_on_off',
+			'product_desc_on_off',
+			'product_category_on_off',
+			'enable_custom_ordering',
+			'easyel_excerpt_length',
+			'add_to_cart_icon',
+			'add_to_cart_text_simple',
+			'add_to_cart_text_variable',
+			'add_to_cart_text_grouped',
+			'add_to_cart_text_external',
+			'add_to_cart_text_readmore',
+			'add_to_cart_text_outofstock',
+			'grid_title_tag',
+			'template_style',
+		];
+
+		return array_intersect_key( $map, array_flip($common_keys) );
+	}
+
+	protected function render() {
+		if (! function_exists('WC')) return;
+
+		$settings = $this->get_settings_for_display();
+		$common_settings = $this->get_common_product_settings();
+
+		$query_args = $this->build_product_query($settings);
+
+		$total_query = new \WP_Query($query_args);
+		$total_pages = ceil( $total_query->found_posts / $settings['product_per_page'] );
+
+		$ajax_settings = $this->prepare_ajax_settings($settings);
+
+		$this->add_render_attribute('wrapper', [
+			'class' => ["easyel-woocommerce-product-list", "easyel-woo-list-template-" . $settings['template_style']],
+			'data-settings' => wp_json_encode($ajax_settings),
+			'data-current-page' => 1,
+		]);
+
+		echo '<div ' . $this->get_render_attribute_string('wrapper') . '>';
+
+		echo '<div class="woocommerce"><ul class="products">';
+
+		$this->render_product_list($query_args, $common_settings);
+
+		echo '</ul>';
+
+		if ($settings['enable_load_more'] === 'yes' && $total_pages > 1) {
+			echo '<div class="easyel-product-load-more-button-list">';
+			echo '<button type="button" id="easyel-load-more" data-page="1" class="easyel-load-more">'
+				. esc_html($settings['show_load_more_text']) .
+				'</button></div>';
+		}
+
+		echo '</div></div>';
+	}
+
+	private function render_product_list($query_args, $common_settings) {
+		$loop = new \WP_Query($query_args);
+
+		echo easyel_render_products_loop(
+			$loop,
+			$common_settings['show_sale_badge'],
+			$common_settings['easyel_sale_text'],
+			$common_settings['image_size'],
+			$common_settings['position'],
+			$common_settings['out_of_stock_enable'],
+			$common_settings['enable_image_link'],
+			$common_settings['enable_title_link'],
+			$common_settings['grid_title_tag'],
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+			$common_settings['product_ordering_items'],
+			$common_settings['product_rating_on_off'],
+			$common_settings['product_price_on_off'],
+			$common_settings['product_desc_on_off'],
+			$common_settings['product_category_on_off'],
+			'',
+			$common_settings['enable_custom_ordering'],
+			$common_settings['easyel_excerpt_length'],
+			$common_settings['add_to_cart_icon'],
+			$common_settings['add_to_cart_text_simple'],
+			$common_settings['add_to_cart_text_variable'],
+			$common_settings['add_to_cart_text_grouped'],
+			$common_settings['add_to_cart_text_external'],
+			$common_settings['add_to_cart_text_readmore'],
+			$common_settings['add_to_cart_text_outofstock'],
+			'list_view',
+			$common_settings['template_style'],
+		);
+	}
+
+	private function build_product_query($settings) {
+		return easyel_build_product_query_list_args( 
+			$settings['product_grid_type'],
+			$settings['product_per_page'],
+			$settings['product_order'],
+			$settings['product_order_by'],
+			$settings['easyel_product_cat'],
+			$settings['easyel_exclude_product'],
+			$settings['easyel_exclude_categories'],
+			$settings['easeyel_custom_select_product'],
+			$settings['offset_product'],
+			'no'
+		);
+	}
+
+}

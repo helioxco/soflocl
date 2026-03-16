@@ -1,0 +1,3 @@
+Mar 16 2026 19:58:21
+{"type":8192,"message":"Optional parameter $item_count declared before required parameter $current_photoset is implicitly treated as a required parameter","file":"\/Users\/administrator\/Local Sites\/soflocl\/app\/public\/wp-content\/plugins\/revslider\/includes\/external-sources.class.php","line":1431}
+

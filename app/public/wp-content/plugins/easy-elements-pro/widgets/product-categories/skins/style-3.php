@@ -1,0 +1,25 @@
+<div class="easyel-category-item easyel-image-<?php echo esc_attr($cat_image_hover_effect)?> easyel-title-<?php echo esc_attr($settings['content_position'])?>">
+    <div class="easyel-cat-image">
+        <div class="easyel-overly-bg"></div>
+        <?php if ( $settings['easyel_enable_image_link'] === 'yes' ): ?>
+            <a href="<?php echo esc_url($link); ?>" <?php echo $open_new_tab; ?>></a>
+        <?php endif; ?>
+        <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($term->name); ?>"/>
+    </div>
+
+    <div class="easyel-cat-content">
+        <<?php echo esc_attr( $tag ); ?> class="easyel-title">
+            <a href="<?php echo esc_url($link); ?>" <?php echo $open_new_tab; ?>>
+                <?php echo esc_html($term->name); ?>
+            </a>
+        </<?php echo esc_attr( $tag ); ?>>
+        <?php if ( $settings['show_description'] === 'yes' && !empty($term->description) ): ?>
+            <p class="easyel-desc"><?php echo esc_html($term->description); ?></p>
+        <?php endif; ?>
+        <?php if ( $settings['show_product_count'] === 'yes' ): ?>
+            <span class="easyel-product-count">
+                <?php echo sprintf( '%d %s',  $term->count, $term->count > 1 ? $product_count_text . 's' : $product_count_text); ?>
+            </span>
+        <?php endif; ?>
+    </div>
+</div>

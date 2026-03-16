@@ -1,0 +1,133 @@
+.radio-select input[type='radio']{
+	display:none !important;
+}
+.radio-select label{
+	margin-right: 10px;
+}
+.radio-select label.active img{
+	border:2px solid #4caf50;
+}
+.wp-picker-container{
+	display: inline-block !important;
+}
+.ocdi.wrap.about-wrap .notice-info{
+   display: none !important;
+}
+.ocdi__demo-import-notice{
+	color: #ff0000 !important;
+	font-size: 20px !important;
+	font-weight: bold !important;
+	line-height: 25px !important;
+}
+
+@media (min-width: 1120px) {
+    .ocdi__gl-item {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 calc(25% - 20px);
+        flex: 0 0 calc(25% - 20px);
+        margin-bottom: 20px;
+        margin-right: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: none !important;
+        box-shadow: 0 8px 25px -10px #0000001c;
+    }
+}
+
+/* Enhanced Customizer Styles */
+.customize-section-title {
+    color: #0073aa;
+    font-size: 1.25em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.customize-control {
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 18px 14px;
+    transition: box-shadow 0.2s;
+	border-top: 1px solid #0073aa;
+    width: 89%;
+}
+
+.customize-control-kirki.customize-control{
+    width: 100%;
+}
+
+.customize-control:focus-within {
+    box-shadow: 0 4px 16px rgba(0,123,170,0.10);
+}
+
+.customize-control label,
+.customize-control .customize-control-title {
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.customize-control-description {
+    color: #666;
+    font-size: 0.98em;
+    margin-bottom: 8px;
+}
+
+.customize-control input[type="text"],
+.customize-control input[type="number"],
+.customize-control textarea,
+.customize-control select {
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    padding: 8px 10px;
+    font-size: 1em;
+    width: 100%;
+    background: #f7fafd;
+    margin-bottom: 6px;
+    transition: border 0.2s;
+}
+.customize-control input:focus,
+.customize-control textarea:focus,
+.customize-control select:focus {
+    border: 1.5px solid #0073aa;
+    outline: none;
+}
+
+@media (max-width: 600px) {
+    .customize-control {
+        padding: 10px 6px;
+    }
+    .customize-control label, .customize-control .customize-control-title {
+        font-size: 1em;
+    }
+}
+
+/* Fix Kirki Typography Control Layout */
+.customize-control-kirki-typography .typography-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.customize-control-kirki-typography .typography-wrapper > div {
+    flex: 1 1 120px;
+    min-width: 120px;
+    box-sizing: border-box;
+}
+
+.customize-control-kirki-typography input,
+.customize-control-kirki-typography select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+.customize-control-kirki-typography .wp-picker-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
