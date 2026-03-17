@@ -830,3 +830,25 @@ li.trackback {
 .rt-open .rtd-arrow svg{
 	transform: rotate(-180deg);
 }
+
+/* Easy Elements mobile sidebar menu readability fix. */
+@media only screen and (max-width: 1024px) {
+	.sidebar-on-mobile {
+		background: #ffffff !important;
+		--e-global-color-0c0d258: #1c2539 !important;
+	}
+
+	.sidebar-on-mobile li.menu-item > a.eel-menu-item,
+	.sidebar-on-mobile li.menu-item > a.eel-sub-menu-item,
+	.sidebar-on-mobile .eel-menu-item.easyel-hash,
+	.sidebar-on-mobile .unicon-chevron-down,
+	.sidebar-on-mobile .eel-nav-menu .menu-item-has-children > a::before {
+		color: #1c2539 !important;
+	}
+
+	.sidebar-on-mobile li.current-menu-item > a.eel-menu-item,
+	.sidebar-on-mobile li.current_page_item > a.eel-menu-item,
+	.sidebar-on-mobile li.current-menu-ancestor > a.eel-menu-item {
+		color: #f85c00 !important;
+	}
+}
