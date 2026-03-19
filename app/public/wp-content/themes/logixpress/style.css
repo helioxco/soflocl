@@ -852,3 +852,48 @@ li.trackback {
 		color: #f85c00 !important;
 	}
 }
+
+/* SFCL: keep service-page header logos at half size. */
+.elementor-3380 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+.elementor-3380 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+.elementor-5200 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+.elementor-5200 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+.elementor-5226 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+.elementor-5226 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+.elementor-3323 .elementor-element.elementor-element-43b6402 .eel-site-logo a img,
+.elementor-3323 .elementor-element.elementor-element-43b6402 .eel-site-logo img,
+.elementor-12 .elementor-element.elementor-element-44f1456 .eel-site-logo a img,
+.elementor-12 .elementor-element.elementor-element-44f1456 .eel-site-logo img {
+	width: 120px !important;
+	height: auto !important;
+}
+
+@media (max-width: 1366px) {
+	.elementor-3380 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+	.elementor-3380 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+	.elementor-5200 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+	.elementor-5200 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+	.elementor-5226 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+	.elementor-5226 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+	.elementor-3323 .elementor-element.elementor-element-43b6402 .eel-site-logo a img,
+	.elementor-3323 .elementor-element.elementor-element-43b6402 .eel-site-logo img,
+	.elementor-12 .elementor-element.elementor-element-44f1456 .eel-site-logo a img,
+	.elementor-12 .elementor-element.elementor-element-44f1456 .eel-site-logo img {
+		width: 90px !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.elementor-3380 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+	.elementor-3380 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+	.elementor-5200 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+	.elementor-5200 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+	.elementor-5226 .elementor-element.elementor-element-769bde1 .eel-site-logo a img,
+	.elementor-5226 .elementor-element.elementor-element-769bde1 .eel-site-logo img,
+	.elementor-3323 .elementor-element.elementor-element-43b6402 .eel-site-logo a img,
+	.elementor-3323 .elementor-element.elementor-element-43b6402 .eel-site-logo img,
+	.elementor-12 .elementor-element.elementor-element-44f1456 .eel-site-logo a img,
+	.elementor-12 .elementor-element.elementor-element-44f1456 .eel-site-logo img {
+		width: 75px !important;
+	}
+}
